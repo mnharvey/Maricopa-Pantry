@@ -32,11 +32,15 @@ header p{margin:10px 0 0;color:var(--mute);max-width:62ch}
 .meta b{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .pbtn{margin-top:16px;font:700 16px Archivo,sans-serif;padding:11px 20px;min-height:44px;border:2px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer}
 .pbtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media print{.back{display:none}}
 nav{display:flex;gap:18px;padding:12px 0;font-size:14px;font-weight:600;white-space:nowrap}
 nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
 @media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
 </style>
 <header>
+  <a class="back" href="https://mnharvey.github.io/Maricopa-Pantry/index.html">&larr; Back</a>
   <h1>AV for Idiots, <span>Matt's Version</span></h1>
   <p>Mountain View Community Church: sound board, projector, Presenter, OBS and Facebook Live. Follow it top to bottom. If a step goes wrong, check the "When it breaks" section before changing anything else.</p>
   <div class="meta">
