@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AV for Idiots, Matt's Version</title>
+<meta name="claude:search" content="A printable step-by-step church audio and video checklist for running the sound board, projector, Presenter slides, OBS Studio and a Facebook live stream on Sunday mornings. Tick-box checklist with a timeline, sound board rules, transition steps, troubleshooting table and shutdown list. Also called an AV run sheet or tech booth guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#aaa);--line:light-dark(#111,#eee);--soft:light-dark(#f2f2f2,#1c1c1c);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,34px);border-top:6px solid var(--line);padding-top:12px;margin:40px 0 14px}
+h3{font-size:18px;margin:20px 0 6px}
+main{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{padding:28px 0 8px;border-bottom:6px solid var(--line)}
+header h1{font-size:clamp(36px,7vw,58px)}
+header h1 span{color:var(--red)}
+header p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.pbtn{margin-top:16px;font:700 16px Archivo,sans-serif;padding:11px 20px;min-height:44px;border:2px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer}
+.pbtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{display:flex;gap:18px;padding:12px 0;font-size:14px;font-weight:600;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+</style>
+<header>
+  <h1>AV for Idiots, <span>Matt's Version</span></h1>
+  <p>Mountain View Community Church: sound board, projector, Presenter, OBS and Facebook Live. Follow it top to bottom. If a step goes wrong, check the "When it breaks" section before changing anything else.</p>
+  <div class="meta">
+    <div><b>Projector cast device</b>RX-BF3D6292</div>
+    <div><b>Computer passcode</b>________ (ask Matt)</div>
+    <div><b>Bible Study</b>9:00 AM</div>
+    <div><b>Worship</b>10:00 AM</div>
+  </div>
+  <button class="pbtn" id="pr" type="button">Print / Save as PDF</button>
+</header>
+<nav class="scroll">
+  <a href="#golden">Golden rules</a><a href="#timeline">Timeline</a><a href="#power">Power up</a><a href="#board">Sound board</a><a href="#computer">Computer</a><a href="#live">Going live</a><a href="#switch">Switching</a><a href="#fix">When it breaks</a><a href="#off">Shutdown</a>
+</nav>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border:2px solid var(--line)}
+.rules div{padding:14px 16px;border:1px solid var(--line)}
+.rules b{display:block;font-size:30px;font-stretch:112%;font-weight:800;color:var(--red);line-height:1}
+.rules p{margin:6px 0 0}
+</style>
+<h2 id="golden">Golden rules</h2>
+<div class="rules">
+  <div><b>Faders down</b><p>All faders at the bottom <em>before</em> the sound board is turned on or off. This protects the speakers.</p></div>
+  <div><b>CLIP = too loud</b><p>A red CLIP light is a warning, not a setting. Turn that channel's <strong>GAIN</strong> knob down until it only blinks on the loudest moments.</p></div>
+  <div><b>Both meters</b><p>The Main Mix meter (bottom right) should move on <strong>L and R</strong>. Only L moving = only one speaker working.</p></div>
+  <div><b>Don't touch</b><p>The FX knobs, EQ knobs and any button not in this guide. FX display should read 01 or 02.</p></div>
+</div>
+
+<style>
+.tl{border-left:6px solid var(--line);margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 0 10px 14px;border-bottom:1px solid var(--soft)}
+.tl time{font-weight:800;font-stretch:112%;font-size:18px}
+.tl .hot time{color:var(--red)}
+</style>
+<h2 id="timeline">Sunday timeline</h2>
+<ol class="tl">
+  <li><time>8:15</time><span>Arrive. Power up (speakers, projector, mics, sound board, computer).</span></li>
+  <li><time>8:25</time><span>Sound check with whoever is leading Bible Study. Set GAIN on each mic.</span></li>
+  <li><time>8:35</time><span>Facebook live setup, then OBS (paste stream key, Start Streaming), then projector cast and Presenter.</span></li>
+  <li class="hot"><time>8:45</time><span><strong>Facebook: Go Live</strong> (15 min before).</span></li>
+  <li class="hot"><time>8:55</time><span><strong>OBS: Start Recording</strong> (5 min before). Transition so Alice is live on the right.</span></li>
+  <li><time>~9:55</time><span>After Bible Study: transition the live feed back to the left.</span></li>
+  <li class="hot"><time>~9:58</time><span>Before Worship: transition so Jim is live on the right.</span></li>
+  <li><time>End</time><span>End the Facebook live, stop streaming and recording, then shut down.</span></li>
+</ol>
+<p style="color:var(--mute);font-size:14px">Times before 8:45 are suggested. Adjust if your service times change.</p>
+
+<style>
+.ck{list-style:none;margin:0;padding:0}
+.ck li{border-bottom:1px solid var(--soft)}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.ck small{display:block;color:var(--mute);font-size:14px}
+</style>
+<h2 id="power">1. Power up</h2>
+<ul class="ck" id="c-power"></ul>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-size:13px}
+.note{background:var(--soft);padding:12px 14px;border-left:6px solid var(--red);margin:14px 0}
+</style>
+<h2 id="board">2. Sound board (Behringer X2222USB)</h2>
+<div class="board">
+  <div>
+    <h3>Channel map</h3>
+    <table class="stack">
+      <thead><tr><th>Ch</th><th>What</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wired mic</td><td>Toward audience</td></tr>
+        <tr><td>2</td><td>Wired mic</td><td>Toward audience</td></tr>
+        <tr><td>3</td><td>Wired mic, longest cord</td><td>Altar podium (closest to the wall on the board)</td></tr>
+        <tr><td>4–5</td><td>Wireless mics</td><td>Not in use right now</td></tr>
+      </tbody>
+    </table>
+    <h3>Normal positions</h3>
+    <table class="stack">
+      <thead><tr><th>Control</th><th>Set to</th></tr></thead>
+      <tbody>
+        <tr><td>Channel faders 1–3</td><td>At the <strong>0</strong> line, not pushed to the top</td></tr>
+        <tr><td>PAN knobs 1–3</td><td>Center (12 o'clock)</td></tr>
+        <tr><td>MUTE (1–3)</td><td>Off during service (yellow light out)</td></tr>
+        <tr><td>Main Mix faders</td><td>About 0</td></tr>
+        <tr><td>FX display</td><td>01 (Hall) or 02 (Room)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h3>Setting a mic level (do this every week)</h3>
+    <ul class="ck" id="c-level"></ul>
+    <h3>Red buttons (2-TR/USB)</h3>
+    <p style="margin:0">Mic to Facebook: red button <strong>up</strong>. Music to Facebook: red button <strong>down</strong>.</p>
+    <div class="note">Cranking the volume to hear people causes feedback and distortion. If you can't hear them with sensible levels, check that <strong>both</strong> speakers are working (Main Mix L and R both moving).</div>
+  </div>
+</div>
+
+<h2 id="computer">3. Computer setup</h2>
+<h3>Facebook</h3>
+<ul class="ck" id="c-fb"></ul>
+<p class="note"><strong>Do not close Facebook.</strong></p>
+<h3>OBS Studio</h3>
+<ul class="ck" id="c-obs"></ul>
+<h3>Projector</h3>
+<ul class="ck" id="c-proj"></ul>
+<h3>Presenter (WorshipTools)</h3>
+<ul class="ck" id="c-pres"></ul>
+
+<h2 id="live">4. Going live</h2>
+<ul class="ck" id="c-live"></ul>
+
+<style>
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:14px}
+.scr{border:2px solid var(--line);padding:14px}
+.scr b{font-size:20px;font-stretch:112%;font-weight:800;display:block}
+.scr.r{border-color:var(--red)}.scr.r b{color:var(--red)}
+</style>
+<h2 id="switch">5. Switching screens (OBS Studio Mode)</h2>
+<div class="screens">
+  <div class="scr"><b>LEFT = Preview</b>Church only. What will go live next.</div>
+  <div class="scr r"><b>RIGHT = Program</b>Live on Facebook right now.</div>
+  <div class="scr"><b>Center box</b>What's on the projector screen.</div>
+</div>
+<p style="margin-top:0">Click <strong>Transition</strong> to swap the left into the right.</p>
+<ul class="ck" id="c-sw"></ul>
+
+<h2 id="fix">6. When it breaks</h2>
+<table class="stack">
+  <thead><tr><th>Problem</th><th>Check this</th></tr></thead>
+  <tbody id="t-fix"></tbody>
+</table>
+
+<h2 id="off">7. Shutdown</h2>
+<ul class="ck" id="c-off"></ul>
+<p style="color:var(--mute);font-size:13px;margin-top:30px">Built from Ann's procedure (6/22/2026), the Aug 19 transition email and the original AV checklist. Updated Dec 20, 2026.</p>
+</main>
+
+<style>
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:12pt}
+  nav,.pbtn{display:none}
+  h2{break-after:avoid;margin-top:22px}
+  li,tr,.rules div,.scr,.note{break-inside:avoid}
+  .ck input{accent-color:#000}
+  @page{margin:0.6in}
+}
+</style>
+
+<script>
+{
+const L={
+'c-power':[
+ ['Front speakers: check the volume knobs on the back are where they belong, then turn them on.'],
+ ['Projector on. Press the blue button twice so the picture shows on the front wall.'],
+ ['Mic #3 (longest cord) at the altar podium.','For Bible Study, turn mics 1 and 2 toward the audience.'],
+ ['Sound board: all faders at the bottom, then turn it on.'],
+ ['Monitor on with the remote. Enter the passcode.']],
+'c-level':[
+ ['Have the person talk or sing at normal volume into the mic.'],
+ ['Press that channel\'s SOLO button.','The board stays in PFL (level set) mode. Leave the MODE button alone.'],
+ ['Turn GAIN (top knob of the channel) until the meter sits around 0 and CLIP stays dark.'],
+ ['Release SOLO. Repeat for each mic in use.'],
+ ['Raise the channel fader to the 0 line. Use the fader, not GAIN, for small changes during service.']],
+'c-proj':[
+ ['Press Windows key + K.'],
+ ['Select RX-BF3D6292 and let it connect.','The screens fade, then come back.']],
+'c-pres':[
+ ['Taskbar: click the white/green/black box (Presenter). Wait for it to load.'],
+ ['Pick the Sunday Morning Service for today\'s date.'],
+ ['Select Welcome. It shows on the projector and in OBS.']],
+'c-fb':[
+ ['Taskbar: Chrome, then Facebook.'],
+ ['Under Mountain View Community Church, click the red video icon, then Set up Live Video.'],
+ ['Open the Sticky Note (black tab with yellow symbol).','Copy line 1 into the Title box. Copy the next two lines into the Description. Change names if needed. Click Save.'],
+ ['Find Streaming software setup, then Stream Key, and click Copy.']],
+'c-obs':[
+ ['Taskbar: black circle (OBS). Confirm Studio Mode is highlighted blue (right side).'],
+ ['File, then Settings, then Stream. Delete the old key (all dots), paste the new one. Apply, then OK.'],
+ ['Check the audio: in the Audio Mixer the mic bar should move when someone talks.','If it doesn\'t, open the audio source\'s Properties and choose the mixer\'s USB device by name, not "Default".'],
+ ['Click Start Streaming. It turns blue and says Stop Streaming. Don\'t touch it again until shutdown.']],
+'c-live':[
+ ['15 min before: Facebook, click GO LIVE (blue). It turns red.'],
+ ['5 min before: OBS, click Start Recording.','Recording is the backup copy on the computer. It does not affect the Facebook sound.'],
+ ['Watch the Main Mix meter (L and R) and the OBS audio bar. Peaks around yellow, never red.']],
+'c-sw':[
+ ['Before and between services: the live feed is on the left.'],
+ ['Before Bible Study: Transition so the right shows Alice or whoever is leading.'],
+ ['After Bible Study: Transition so the live feed moves back to the left.'],
+ ['Before Worship: Transition so the right shows Jim or whoever is leading.']],
+'c-off':[
+ ['Facebook: end the live video first.'],
+ ['OBS: Stop Streaming and Stop Recording.'],
+ ['Close Facebook, OBS and Presenter.'],
+ ['Sound board: all faders down, then turn it off.'],
+ ['Computer: Ctrl+Alt+Del, then Lock. Turn off the monitor with the remote. Turn off the mouse.'],
+ ['Window up, light off, close and lock the door.'],
+ ['Front: turn off both speakers and the projector.']]
+};
+const fix=[
+ ['No sound on Facebook','OBS audio source set to "Default" instead of the mixer\'s USB device. Red 2-TR/USB buttons in the right position. OBS audio source not muted (speaker icon).'],
+ ['Only the L meter moves','PAN knobs on 1–3 turned left (set to center). Right speaker off, volume down, or cable loose. Swap L/R cables at the board: if the problem moves, it\'s the cable or speaker.'],
+ ['Feedback (squeal)','GAIN too high. Mics pointed at the speakers. Lower GAIN, not just the fader.'],
+ ['Hum or buzz','Unplug the USB cable for a moment. If the hum stops, it\'s a ground loop (fix: USB ground-loop isolator). Otherwise wiggle each cable to find a bad one.'],
+ ['CLIP lights stay on','GAIN turned too far up. Turn it down to about halfway and redo the level check.'],
+ ['Facebook kicked OBS out','Check the internet, then redo the Facebook live steps and recheck the stream key in OBS.'],
+ ['Projector blank','Windows + K and reconnect to RX-BF3D6292. Projector on and showing the wall input.'],
+ ['OBS error "obs-ndi failed to load"','Click OK and carry on. Only matters if NDI is used. Update after the service, not during.']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const id in L){document.getElementById(id).innerHTML=L[id].map((x,i)=>`<li><label><input type="checkbox" id="${id}-${i}"><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span></label></li>`).join('')}
+document.getElementById('t-fix').innerHTML=fix.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td></tr>`).join('');
+const b=document.getElementById('pr');
+b.addEventListener('click',()=>{try{window.print()}catch(e){}setTimeout(()=>{b.textContent='Print / Save as PDF (if nothing opened, press Ctrl+P)'},800)});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
