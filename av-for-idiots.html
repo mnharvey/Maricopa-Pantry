@@ -124,6 +124,8 @@ th{border-bottom:2px solid var(--line);font-size:13px}
       <tbody>
         <tr><td>Channel faders 1–3</td><td>At the <strong>0</strong> line, not pushed to the top</td></tr>
         <tr><td>PAN knobs 1–3</td><td>Center (12 o'clock)</td></tr>
+        <tr><td>MAIN button (1–3)</td><td>Pressed in, so the mic goes to the main mix</td></tr>
+        <tr><td>EQ knobs</td><td>Center</td></tr>
         <tr><td>MUTE (1–3)</td><td>Off during service (yellow light out)</td></tr>
         <tr><td>Main Mix faders</td><td>About 0</td></tr>
         <tr><td>FX display</td><td>01 (Hall) or 02 (Room)</td></tr>
@@ -203,7 +205,7 @@ const L={
 'c-level':[
  ['Have the person talk or sing at normal volume into the mic.'],
  ['Press that channel\'s SOLO button.','The board stays in PFL (level set) mode. Leave the MODE button alone.'],
- ['Turn GAIN (top knob of the channel) until the meter sits around 0 and CLIP stays dark.'],
+ ['Turn GAIN (top knob of the channel) until the loudest peaks reach 0 on the meter and CLIP stays dark.','This is Behringer\'s own level-setting method.'],
  ['Release SOLO. Repeat for each mic in use.'],
  ['Raise the channel fader to the 0 line. Use the fader, not GAIN, for small changes during service.']],
 'c-proj':[
@@ -243,7 +245,7 @@ const L={
 };
 const fix=[
  ['No sound on Facebook','OBS audio source set to "Default" instead of the mixer\'s USB device. Red 2-TR/USB buttons in the right position. OBS audio source not muted (speaker icon).'],
- ['Only the L meter moves','PAN knobs on 1–3 turned left (set to center). Right speaker off, volume down, or cable loose. Swap L/R cables at the board: if the problem moves, it\'s the cable or speaker.'],
+ ['Only the L meter moves','Each mic channel\'s MAIN button pressed in (not just SUB). If mics go through SUB, the SUB LEFT/RIGHT buttons must send to both sides. PAN knobs on 1–3 turned left (set to center). Right speaker off, volume down, or cable loose. Swap L/R cables at the board: if the problem moves, it\'s the cable or speaker.'],
  ['Feedback (squeal)','GAIN too high. Mics pointed at the speakers. Lower GAIN, not just the fader.'],
  ['Hum or buzz','Unplug the USB cable for a moment. If the hum stops, it\'s a ground loop (fix: USB ground-loop isolator). Otherwise wiggle each cable to find a bad one.'],
  ['CLIP lights stay on','GAIN turned too far up. Turn it down to about halfway and redo the level check.'],
